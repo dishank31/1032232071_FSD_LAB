@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Futuristic Form Validation</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background-animation">
+        <div class="gradient-orb orb1"></div>
+        <div class="gradient-orb orb2"></div>
+        <div class="gradient-orb orb3"></div>
+    </div>
+
+    <!-- Floating Particles -->
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="container">
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar">
+                <div class="progress-glow"></div>
+            </div>
+            <span class="progress-text" id="progressText">0% Complete</span>
+        </div>
+
+        <!-- Form Header -->
+        <div class="form-header">
+            <div class="icon-container pulse">
+                <div class="icon-glow"></div>
+                🔐
+            </div>
+            <h1 class="glitch" data-text="SECURE REGISTRATION">SECURE REGISTRATION</h1>
+            <p class="subtitle">✨ Join the Future • Create Your Account ✨</p>
+        </div>
+
+        <form id="registrationForm" novalidate>
+            <!-- Username Field -->
+            <div class="form-group" data-field="username">
+                <div class="input-wrapper">
+                    <div class="input-icon">👤</div>
+                    <input type="text" id="username" name="username" required autocomplete="off">
+                    <label for="username" class="floating-label">Username</label>
+                    <div class="input-border"></div>
+                    <div class="validation-icon"></div>
+                </div>
+                <div class="error-message"></div>
+            </div>
+
+            <!-- Email Field -->
+            <div class="form-group" data-field="email">
+                <div class="input-wrapper">
+                    <div class="input-icon">📧</div>
+                    <input type="email" id="email" name="email" required autocomplete="off">
+                    <label for="email" class="floating-label">Email Address</label>
+                    <div class="input-border"></div>
+                    <div class="validation-icon"></div>
+                </div>
+                <div class="error-message"></div>
+            </div>
+
+            <!-- Phone Number Field -->
+            <div class="form-group" data-field="phone">
+                <div class="input-wrapper">
+                    <div class="input-icon">📱</div>
+                    <input type="text" id="phone" name="phone" required maxlength="10" autocomplete="off">
+                    <label for="phone" class="floating-label">Phone Number (10 digits)</label>
+                    <div class="input-border"></div>
+                    <div class="validation-icon"></div>
+                </div>
+                <div class="error-message"></div>
+            </div>
+
+            <!-- Password Field -->
+            <div class="form-group" data-field="password">
+                <div class="input-wrapper">
+                    <div class="input-icon">🔑</div>
+                    <input type="password" id="password" name="password" required autocomplete="off">
+                    <label for="password" class="floating-label">Password</label>
+                    <div class="input-border"></div>
+                    <div class="validation-icon"></div>
+                    <button type="button" class="toggle-password" id="togglePassword">
+                        <span class="eye-open">👁️</span>
+                        <span class="eye-closed" style="display:none;">🙈</span>
+                    </button>
+                </div>
+                <!-- Password Strength Meter -->
+                <div class="password-strength">
+                    <div class="strength-bars">
+                        <div class="strength-bar" data-level="1"></div>
+                        <div class="strength-bar" data-level="2"></div>
+                        <div class="strength-bar" data-level="3"></div>
+                        <div class="strength-bar" data-level="4"></div>
+                    </div>
+                    <span class="strength-text" id="strengthText">Enter password</span>
+                </div>
+                <div class="password-requirements">
+                    <div class="requirement" id="req-length">
+                        <span class="req-icon">○</span>
+                        <span>Minimum 7 characters</span>
+                    </div>
+                    <div class="requirement" id="req-capital">
+                        <span class="req-icon">○</span>
+                        <span>One capital letter</span>
+                    </div>
+                    <div class="requirement" id="req-digit">
+                        <span class="req-icon">○</span>
+                        <span>One digit</span>
+                    </div>
+                    <div class="requirement" id="req-special">
+                        <span class="req-icon">○</span>
+                        <span>One special char (&,$,#,@)</span>
+                    </div>
+                </div>
+                <div class="error-message"></div>
+            </div>
+
+            <!-- Confirm Password Field -->
+            <div class="form-group" data-field="confirmPassword">
+                <div class="input-wrapper">
+                    <div class="input-icon">🔒</div>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required autocomplete="off">
+                    <label for="confirmPassword" class="floating-label">Confirm Password</label>
+                    <div class="input-border"></div>
+                    <div class="validation-icon"></div>
+                    <button type="button" class="toggle-password" id="toggleConfirmPassword">
+                        <span class="eye-open">👁️</span>
+                        <span class="eye-closed" style="display:none;">🙈</span>
+                    </button>
+                </div>
+                <div class="error-message"></div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="submit-btn">
+                <span class="btn-text">CREATE ACCOUNT</span>
+                <span class="btn-glow"></span>
+                <div class="btn-particles">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </button>
+        </form>
+
+        <!-- Success Modal -->
+        <div id="successModal" class="modal hidden">
+            <div class="modal-content">
+                <div class="success-icon">
+                    <div class="success-circle">
+                        <div class="checkmark">✓</div>
+                    </div>
+                </div>
+                <h2 class="success-title">Registration Successful! 🎉</h2>
+                <p class="success-message">Your account has been created successfully.</p>
+                <button class="close-modal-btn" id="closeModal">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="validation.js"></script>
+</body>
+</html>
